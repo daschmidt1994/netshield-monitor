@@ -18,7 +18,8 @@ fun signingValue(name: String): String? = System.getenv(name) ?: keystoreProps.g
 android {
     namespace = "io.github.daschmidt1994.netshield"
     compileSdk {
-        version = release(37)
+        // Compose BOM 2026.11 (animation 1.13) requires compileSdk 37.1 or later
+        version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
